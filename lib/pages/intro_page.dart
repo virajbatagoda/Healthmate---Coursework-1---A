@@ -2,9 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:health_mate_1/pages/login_page.dart';
 
-class IntroPage extends StatelessWidget {
+class IntroPage extends StatefulWidget {
   const IntroPage({super.key});
 
+  @override
+  State<IntroPage> createState() => _IntroPageState();
+}
+
+class _IntroPageState extends State<IntroPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,7 +37,7 @@ class IntroPage extends StatelessWidget {
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: const Color.fromARGB(255, 89, 63, 7),
-                ),  
+                ),
               )
             ),
             Padding(
@@ -43,7 +48,7 @@ class IntroPage extends StatelessWidget {
                   fontSize: 40,
                   fontWeight: FontWeight.bold,
                   color: const Color.fromARGB(255, 89, 63, 7),
-                ),  
+                ),
               )
             ),
             Padding(
@@ -54,7 +59,7 @@ class IntroPage extends StatelessWidget {
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
                   color: const Color.fromARGB(255, 89, 63, 7),
-                ),  
+                ),
               )
             ),
             //Button 01
