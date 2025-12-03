@@ -1,11 +1,18 @@
-import 'package:flutter/material.dart'; //Importing Android style design
-import 'pages/intro_page.dart'; //Allows to user intro_page class
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'pages/intro_page.dart';
+import 'repo/user_provider.dart';
 
-void main() { //Start of the app
-  runApp(const MyApp()); //Says to run app using the main 'MyApp' widget, Const means 'Not Changing'
+void main() {
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => UserProvider(),
+      child: const MyApp(),
+    ),
+  );
 }
 
-class MyApp extends StatefulWidget { //This says that the 'My App' widget will not change and calls the behaviour of 'Stateless Widget'
+class MyApp extends StatefulWidget {
   const MyApp ({super.key}); 
   @override
   State<MyApp> createState() => _MyAppState();

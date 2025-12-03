@@ -1,9 +1,11 @@
+//Page 01 : Login & Signup Page
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:health_mate_1/pages/datainput_page.dart';
 import 'package:health_mate_1/pages/signup_page.dart';
 import 'package:health_mate_1/repo/dbconnection.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:provider/provider.dart';
+import 'package:health_mate_1/repo/user_provider.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage ({super.key});
@@ -11,6 +13,7 @@ class LoginPage extends StatefulWidget {
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
+
   class _LoginPageState extends State<LoginPage> {
 
   final TextEditingController usernameController = TextEditingController();
@@ -186,14 +189,12 @@ class LoginPage extends StatefulWidget {
 
                         bool isValid = await db.checkUserCredentials(userName, password);
 
+                        //Provider usage for state management
                         if (isValid) {
-                          SharedPreferences prefs = await SharedPreferences.getInstance();
-                          await prefs.setString('username', userName);
-
+                          Provider.of<UserProvider>(context, listen: false).setUsername(userName);
                           Navigator.push(context, MaterialPageRoute(
                             builder: (context) => const DatainputPage(),
-                            ),
-                          );
+                          ));
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(content: Text('Invalid Username or Password')),
@@ -234,7 +235,7 @@ class LoginPage extends StatefulWidget {
                   ),
                 ),
 
-                SizedBox(height: 5),
+                SizedBox(height:30),
 
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center, // center vertically

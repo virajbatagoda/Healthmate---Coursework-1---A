@@ -1,3 +1,4 @@
+//Signup with healthmate
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:health_mate_1/pages/login_page.dart';
@@ -70,7 +71,7 @@ class _SignupPageState extends State<SignupPage> {
                 SizedBox(height: 10),
 
                 Padding(
-                  padding: const EdgeInsets.only(right: 185),
+                  padding: const EdgeInsets.only(right: 180),
                   child:
                   Text(
                     "Enter a User Name :", style: GoogleFonts.poppins(
@@ -120,7 +121,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 //Text Row
                 Padding(padding: const
-                  EdgeInsets.symmetric(horizontal: 37),
+                  EdgeInsets.symmetric(horizontal: 28),
                   child: Row(
                     children: [
                       const SizedBox(width: 10),
@@ -131,7 +132,7 @@ class _SignupPageState extends State<SignupPage> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(width: 130),
+                      const SizedBox(width: 145),
                       Text(
                         "Blood Group :",
                           style: GoogleFonts.poppins(
@@ -147,12 +148,12 @@ class _SignupPageState extends State<SignupPage> {
 
                 //Text Field Row
                 Padding(padding: const
-                  EdgeInsets.symmetric(horizontal: 37),
+                  EdgeInsets.symmetric(horizontal: 35),
                   child: Row(
                     children: [
                       //Age Textfield
                       SizedBox(
-                        width: 150,
+                        width: 155,
                         height: 40,
                         child: TextField(
                           controller: ageController,
@@ -182,10 +183,10 @@ class _SignupPageState extends State<SignupPage> {
                         ),
                       ),
 
-                      SizedBox(width: 15),
+                      SizedBox(width: 28),
 
                       SizedBox(
-                        width: 150,
+                        width: 155,
                         height: 40,
                         child: TextField(
                           controller: bloodController,
@@ -222,7 +223,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 //Text Row
                 Padding(padding: const
-                  EdgeInsets.symmetric(horizontal: 37),
+                  EdgeInsets.symmetric(horizontal: 28),
                   child: Row(
                     children: [
                       const SizedBox(width: 10),
@@ -233,7 +234,7 @@ class _SignupPageState extends State<SignupPage> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(width:74),
+                      const SizedBox(width:79),
                       Text(
                         "Weight - Kg :",
                           style: GoogleFonts.poppins(
@@ -249,12 +250,12 @@ class _SignupPageState extends State<SignupPage> {
 
                 //Text Field Row
                 Padding(padding: const
-                  EdgeInsets.symmetric(horizontal: 37),
+                  EdgeInsets.symmetric(horizontal: 35),
                   child: Row(
                     children: [
                       //Age Textfield
                       SizedBox(
-                        width: 150,
+                        width: 155,
                         height: 40,
                         child: TextField(
                           controller: heightController,
@@ -284,10 +285,10 @@ class _SignupPageState extends State<SignupPage> {
                         ),
                       ),
 
-                      SizedBox(width: 15),
+                      SizedBox(width: 27),
 
                       SizedBox(
-                        width: 150,
+                        width: 155,
                         height: 40,
                         child: TextField(
                           controller: weightController,
@@ -370,7 +371,7 @@ class _SignupPageState extends State<SignupPage> {
                   ),
                 ),
 
-                SizedBox(height: 30),
+                SizedBox(height: 40),
 
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center, // center vertically
@@ -432,7 +433,7 @@ class _SignupPageState extends State<SignupPage> {
                         );
                       },
                       child: Container(
-                        height: 40,
+                        height: 50,
                         width: 250,
                         decoration: BoxDecoration(
                         color: const Color.fromARGB(255, 72, 57, 16),
@@ -452,7 +453,7 @@ class _SignupPageState extends State<SignupPage> {
                   ],
                 ),
 
-                SizedBox(height: 20),
+                SizedBox(height: 30),
 
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center, // center vertically
@@ -468,7 +469,7 @@ class _SignupPageState extends State<SignupPage> {
                         );
                       },
                       child : Container(
-                        height: 40,
+                        height: 50,
                         width: 250,
                         decoration: BoxDecoration(
                         color: const Color.fromARGB(140, 72, 57, 16),

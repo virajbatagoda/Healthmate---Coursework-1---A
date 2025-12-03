@@ -1,9 +1,11 @@
+//Lets Record Your Workout Page
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:health_mate_1/pages/recordinput_page.dart';
 import 'package:intl/intl.dart';
 import 'package:health_mate_1/repo/dbconnection.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:provider/provider.dart';
+import 'package:health_mate_1/repo/user_provider.dart';
 
 
 class DatainputPage extends StatefulWidget{
@@ -25,15 +27,8 @@ class _DatainputPageState extends State<DatainputPage> {
     fetchTodayRecord();
   }
 
-  Future<String?> getLoggedUser() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String? username = prefs.getString('username');
-    print("Logged User: $username");
-    return username; // 'username' is the key used when saving the login
-  }
-
   Future<void> fetchTodayRecord() async {
-    String? username = await getLoggedUser(); // replace with logged-in username
+    final username = Provider.of<UserProvider>(context, listen: false).username;
     String todayDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
 
     Dbconnection db = Dbconnection();
@@ -53,7 +48,7 @@ class _DatainputPageState extends State<DatainputPage> {
   }
 
   Future<void> fetchHistoryRecord() async {
-    String? username = await getLoggedUser(); // later replace with logged-in user
+    final username = Provider.of<UserProvider>(context, listen: false).username;
     String searchDate = searchDateController.text.trim();
 
     if (searchDate.isEmpty) {
@@ -87,12 +82,11 @@ class _DatainputPageState extends State<DatainputPage> {
         child: SingleChildScrollView(
           child : Container(
             width: double.infinity,
-            height: MediaQuery.of(context).size.height,
             color: const Color.fromARGB(58, 186, 159, 90),
 
             child: Column(
               children: [
-                const SizedBox(height: 70),
+                const SizedBox(height: 30),
                 Row(
                   children: [
                     Padding(padding: EdgeInsets.fromLTRB(40, 0, 0, 0),
@@ -117,8 +111,8 @@ class _DatainputPageState extends State<DatainputPage> {
                       ),
                     ),
                     //Image
-                    Padding(padding: const EdgeInsets.fromLTRB(120, 0, 0, 10),
-                      child: Image.asset('lib/images/user.png', width: 70, height: 70),
+                    Padding(padding: const EdgeInsets.fromLTRB(100, 0, 0, 10),
+                      child: Image.asset('lib/images/user.png', width: 100, height: 100),
                     )
                   ],
                 ),
@@ -158,8 +152,8 @@ class _DatainputPageState extends State<DatainputPage> {
                 Column(
                   children: [
                     Align(
-                      alignment: Alignment.centerLeft,
-                      child: Padding(padding: const EdgeInsets.fromLTRB(40,0,0,0),
+                      alignment: Alignment.center,
+                      child: Padding(padding: const EdgeInsets.fromLTRB(0,0,0,0),
                         child: Text("Today's Summary - $todayDate", style: GoogleFonts.poppins(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
@@ -170,9 +164,6 @@ class _DatainputPageState extends State<DatainputPage> {
                   ],
                 ),
                 SizedBox(height: 30),
-
-
-
 
                 Column(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -187,7 +178,7 @@ class _DatainputPageState extends State<DatainputPage> {
                             fontSize: 15,
                           ),),
                         ),
-                        Padding(padding: const EdgeInsets.only(left:60),
+                        Padding(padding: const EdgeInsets.only(left:57),
                           child: Container(
                             height: 50,
                             width: 100,
@@ -221,7 +212,7 @@ class _DatainputPageState extends State<DatainputPage> {
                             fontSize: 15,
                           ),),
                         ),
-                        Padding(padding: const EdgeInsets.only(left: 39),
+                        Padding(padding: const EdgeInsets.only(left: 33),
                           child: Container(
                             height: 50,
                             width: 100,
@@ -255,7 +246,7 @@ class _DatainputPageState extends State<DatainputPage> {
                             fontSize: 15,
                           ),),
                         ),
-                        Padding(padding: const EdgeInsets.only(left: 71),
+                        Padding(padding: const EdgeInsets.only(left: 70),
                           child: Container(
                             height: 50,
                             width: 100,
@@ -292,7 +283,7 @@ class _DatainputPageState extends State<DatainputPage> {
                     Column(
                       children: [
                         SizedBox(
-                          width: 180,
+                          width: 200,
                           height: 40,
                           child: TextField(
                             cursorHeight: 10,
@@ -334,31 +325,34 @@ class _DatainputPageState extends State<DatainputPage> {
                 Column(
                   children: [
                     Container(
-                      width: 335,
-                      height: 100,
+                      width: 350,
+                      height: 200,
                       decoration: BoxDecoration(
                         color: const Color.fromARGB(79, 72, 57, 16),
-                        borderRadius: BorderRadius.circular(5),
+                        borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Padding (padding: EdgeInsets.all(10),
+                      child: Padding (padding: EdgeInsets.all(15),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Date : ${historyRecord?['date'] ?? '--'}",
-                              style: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.bold, color: const Color.fromARGB(175, 75, 54, 24)),
+                              "Previous Records :",
+                              style: GoogleFonts.poppins(fontSize: 20, fontWeight: FontWeight.bold, color: const Color.fromARGB(175, 75, 54, 24)),
                             ),
+                            Text(""),
                             Text(
                               "Water Intake : ${historyRecord?['water'] ?? '--'} L",
-                              style: GoogleFonts.poppins(fontSize: 13, color: Colors.white),
+                              style: GoogleFonts.poppins(fontSize: 15, color: Colors.white),
                             ),
+                            Text(""),
                             Text(
                               "Calories Burned : ${historyRecord?['calories'] ?? '--'} kCal",
-                              style: GoogleFonts.poppins(fontSize: 13, color: Colors.white),
+                              style: GoogleFonts.poppins(fontSize: 15, color: Colors.white),
                             ),
+                            Text(""),
                             Text(
                               "Steps Count : ${historyRecord?['steps'] ?? '--'}",
-                              style: GoogleFonts.poppins(fontSize: 13, color: Colors.white),
+                              style: GoogleFonts.poppins(fontSize: 15, color: Colors.white),
                             ),
                           ],
                         ),

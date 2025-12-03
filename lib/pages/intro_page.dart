@@ -1,3 +1,4 @@
+//Starting Page
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:health_mate_1/pages/login_page.dart';

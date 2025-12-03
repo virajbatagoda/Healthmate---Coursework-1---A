@@ -12,16 +12,35 @@ class Dbconnection {
   }
   _onCreatingDatabase(Database database, int version) async {
     await database.execute
-      ("CREATE TABLE IF NOT EXISTS health_records (userName TEXT PRIMARY KEY,date TEXT,steps real,calories real,water real)");
+      ("CREATE TABLE IF NOT EXISTS health_records (userName TEXT,date TEXT,steps real,calories real,water real,PRIMARY KEY (userName, date))");
     await database.execute
       ("CREATE TABLE IF NOT EXISTS users (userName TEXT PRIMARY KEY,age real,bloodGrp TEXT,height real,weight real, password TEXT)");
   }
 
   //Insert Data to Health Records
-  Future<int> insertHealthRecord(Map<String, dynamic> data) async {
-    final Database db = await setDatabase();
-    return await db.insert('health_records', data, conflictAlgorithm: ConflictAlgorithm.replace,);
+Future<String> insertHealthRecord(Map<String, dynamic> data) async {
+  final Database db = await setDatabase();
+  String username = data['username'];
+  String date = data['date'];
+
+  // Check if a record already exists for this user and date
+  List<Map<String, dynamic>> existing = await db.query(
+    'health_records',
+    where: 'userName = ? AND date = ?',
+    whereArgs: [username, date],
+  );
+
+  if (existing.isNotEmpty) {
+    return 'exists';
+  } else {
+    await db.insert(
+      'health_records',
+      data,
+      conflictAlgorithm: ConflictAlgorithm.abort,
+    );
+    return 'inserted';
   }
+}
 
   //Insert Data to Users
   Future<int> insertUserRecord(Map<String, dynamic> data) async {
