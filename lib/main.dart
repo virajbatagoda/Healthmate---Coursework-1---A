@@ -21,12 +21,11 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
- //Constuctor of the 'My App' class, 'super.key' is the key value sent to the parent class 'Stateless Widger'
-  @override //overriding the parent class
+  @override
   Widget build (BuildContext context) {
-    return const MaterialApp( //Says that return a Android style material app
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: IntroPage(), //Setting up the 1st page of the app
+      home: IntroPage(),
     );
   }
 }
