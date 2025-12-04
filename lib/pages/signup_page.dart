@@ -132,7 +132,7 @@ class _SignupPageState extends State<SignupPage> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(width: 145),
+                      const SizedBox(width: 140),
                       Text(
                         "Blood Group :",
                           style: GoogleFonts.poppins(
@@ -148,7 +148,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 //Text Field Row
                 Padding(padding: const
-                  EdgeInsets.symmetric(horizontal: 35),
+                  EdgeInsets.symmetric(horizontal: 25),
                   child: Row(
                     children: [
                       //Age Textfield
@@ -183,7 +183,7 @@ class _SignupPageState extends State<SignupPage> {
                         ),
                       ),
 
-                      SizedBox(width: 28),
+                      SizedBox(width: 25),
 
                       SizedBox(
                         width: 155,
@@ -223,7 +223,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 //Text Row
                 Padding(padding: const
-                  EdgeInsets.symmetric(horizontal: 28),
+                  EdgeInsets.symmetric(horizontal: 25),
                   child: Row(
                     children: [
                       const SizedBox(width: 10),
@@ -234,7 +234,7 @@ class _SignupPageState extends State<SignupPage> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(width:79),
+                      const SizedBox(width:86),
                       Text(
                         "Weight - Kg :",
                           style: GoogleFonts.poppins(
@@ -250,7 +250,7 @@ class _SignupPageState extends State<SignupPage> {
 
                 //Text Field Row
                 Padding(padding: const
-                  EdgeInsets.symmetric(horizontal: 35),
+                  EdgeInsets.symmetric(horizontal: 26),
                   child: Row(
                     children: [
                       //Age Textfield
@@ -285,7 +285,7 @@ class _SignupPageState extends State<SignupPage> {
                         ),
                       ),
 
-                      SizedBox(width: 27),
+                      SizedBox(width: 24),
 
                       SizedBox(
                         width: 155,
@@ -381,16 +381,26 @@ class _SignupPageState extends State<SignupPage> {
                         Dbconnection db = Dbconnection();
 
                         String userName = usernameController.text;
-                        String age = usernameController.text;
-                        String bloodGrp = usernameController.text;
-                        String height = usernameController.text;
-                        String weight = usernameController.text;
-                        String password = usernameController.text;
+                        String age = ageController.text;
+                        String bloodGrp = bloodController.text;
+                        String height = heightController.text;
+                        String weight = weightController.text;
+                        String password = passwordController.text;
 
                         if (userName.isEmpty || age.isEmpty || bloodGrp.isEmpty || height.isEmpty || weight.isEmpty || password.isEmpty) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(content: Text('Complete all field to complete Sign Up')),
                           );
+                          return;
+                        }
+
+                        bool usernameTaken = await db.checkUsernameExists(userName);
+
+                        if (usernameTaken) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text("Username is already taken - Try a different Username...")),
+                          );
+                          return;
                         }
 
                         if (num.tryParse(ageController.text.trim()) == null) {

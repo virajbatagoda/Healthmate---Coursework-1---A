@@ -238,7 +238,7 @@ class LoginPage extends StatefulWidget {
                 SizedBox(height:30),
 
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.center, // center vertically
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     GestureDetector(
                       onTap: () {

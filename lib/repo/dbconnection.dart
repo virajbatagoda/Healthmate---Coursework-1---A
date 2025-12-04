@@ -18,29 +18,29 @@ class Dbconnection {
   }
 
   //Insert Data to Health Records
-Future<String> insertHealthRecord(Map<String, dynamic> data) async {
-  final Database db = await setDatabase();
-  String username = data['username'];
-  String date = data['date'];
+  Future<String> insertHealthRecord(Map<String, dynamic> data) async {
+    final Database db = await setDatabase();
+    String username = data['username'];
+    String date = data['date'];
 
-  // Check if a record already exists for this user and date
-  List<Map<String, dynamic>> existing = await db.query(
-    'health_records',
-    where: 'userName = ? AND date = ?',
-    whereArgs: [username, date],
-  );
-
-  if (existing.isNotEmpty) {
-    return 'exists';
-  } else {
-    await db.insert(
+    // Check if a record already exists for this user and date
+    List<Map<String, dynamic>> existing = await db.query(
       'health_records',
-      data,
-      conflictAlgorithm: ConflictAlgorithm.abort,
+      where: 'userName = ? AND date = ?',
+      whereArgs: [username, date],
     );
-    return 'inserted';
+
+    if (existing.isNotEmpty) {
+      return 'exists';
+    } else {
+      await db.insert(
+        'health_records',
+        data,
+        conflictAlgorithm: ConflictAlgorithm.abort,
+      );
+      return 'inserted';
+    }
   }
-}
 
   //Insert Data to Users
   Future<int> insertUserRecord(Map<String, dynamic> data) async {
@@ -51,13 +51,13 @@ Future<String> insertHealthRecord(Map<String, dynamic> data) async {
   // Fetch all users
   Future<List<Map<String, dynamic>>> getUsers() async {
     final Database db = await setDatabase();
-    return await db.query('users'); // SELECT * FROM users
+    return await db.query('users');
   }
 
   // Fetch all health records
   Future<List<Map<String, dynamic>>> getHealthRecords() async {
     final Database db = await setDatabase();
-    return await db.query('health_records'); // SELECT * FROM health_records
+    return await db.query('health_records');
   }
 
   //Print Users
@@ -82,7 +82,7 @@ Future<String> insertHealthRecord(Map<String, dynamic> data) async {
       where: 'userName = ? AND password = ?',
       whereArgs: [username, password],
     );
-    return result.isNotEmpty; // true if user exists
+    return result.isNotEmpty;
   }
 
   Future<int> updateHealthRecord(String username, String date, Map<String, dynamic> data) async {
@@ -108,17 +108,30 @@ Future<String> insertHealthRecord(Map<String, dynamic> data) async {
   }
 
   Future<Map<String, dynamic>?> getHealthRecordByDate(String username, String date) async {
+    final db = await setDatabase();
+    List<Map<String, dynamic>> result = await db.query(
+      'health_records',
+      where: 'userName = ? AND date = ?',
+      whereArgs: [username, date],
+    );
+
+    if (result.isNotEmpty) {
+      return result.first;
+    }
+    return null;
+  } 
+
+  //Check username in DB
+  Future<bool> checkUsernameExists(String username) async {
   final db = await setDatabase();
+
   List<Map<String, dynamic>> result = await db.query(
-    'health_records',
-    where: 'userName = ? AND date = ?',
-    whereArgs: [username, date],
+    'users',
+    where: 'userName = ?',
+    whereArgs: [username],
   );
 
-  if (result.isNotEmpty) {
-    return result.first; // return the first match
-  }
-  return null; // no record found
+  return result.isNotEmpty;
 }
 
 }
